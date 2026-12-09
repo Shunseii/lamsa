@@ -267,7 +267,7 @@ kbd { font: 11px var(--font-mono); color: var(--color-ink-3); background: var(--
 .layer-row.drop-before::before { top: -1px; }
 .layer-row.drop-after::after { bottom: -1px; }
 .layer-flash { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: color-mix(in srgb, var(--color-agent) 14%, transparent); animation: agent-flash 2100ms forwards; }
-.layer-name { flex: 1; min-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.layer-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .layer-meta { max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: var(--color-ink-3); }
 /* Deep trees scroll sideways (LayersPanel sizes .layers-content from the deepest row); the search row, file headers and each row's trailing badge and toggles stay put. */
 .layers-body .search-row { left: 0; width: var(--layers-view-w, auto); }

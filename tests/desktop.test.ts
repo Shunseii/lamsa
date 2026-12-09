@@ -271,6 +271,34 @@ describe("desktop editor", () => {
     expect(layout.overflow).toBe(0);
     expect(layout.trails).toEqual([6]);
   });
+
+  it("pins the trails to the visible right edge at every panel width, without flickering", async () => {
+    const panel = page.getByTestId("layers-panel");
+    await panel.locator(".layer-row").first().waitFor();
+    const wrong = await panel.evaluate(async (element) => {
+      const host = element.closest<HTMLElement>(".panel")!;
+      const scroller = element.querySelector<HTMLElement>(".panel-body")!;
+      const frame = () => new Promise((done) => requestAnimationFrame(done));
+      const gaps = () => {
+        const right = scroller.getBoundingClientRect().left + scroller.clientLeft + scroller.clientWidth;
+        return [...new Set([...scroller.querySelectorAll(".layer-trail")].map((trail) => Math.round(right - trail.getBoundingClientRect().right)))].join(",");
+      };
+      const failures: string[] = [];
+      for (let width = 220; width <= 300; width += 2) {
+        host.style.width = `${width}px`;
+        for (let i = 0; i < 4; i++) await frame();
+        const seen = new Set<string>();
+        for (let i = 0; i < 6; i++) {
+          seen.add(gaps());
+          await frame();
+        }
+        if (seen.size !== 1 || !seen.has("6")) failures.push(`${width}px: ${[...seen].join(" then ")}`);
+      }
+      host.style.width = "";
+      return failures;
+    });
+    expect(wrong).toEqual([]);
+  });
 });
 
 describe("desktop editor canvas", () => {
